@@ -19,19 +19,13 @@ public class PerformanceMonitoringAspect {
 
     @Around("execution(* com.example.Blogging_platform2.service.*.*(..))")
     public Object monitorPerformance(ProceedingJoinPoint joinPoint) throws Throwable {
-        // Get method information
         String className = joinPoint.getTarget().getClass().getSimpleName();
         String methodName = joinPoint.getSignature().getName();
-        
-        // Record start time (in milliseconds)
         long startTime = System.currentTimeMillis();
-        
-        // Declare result variable
         Object result = null;
         
         try {
 
-            //  This is where your service method actually runs
             result = joinPoint.proceed();
             
             return result;

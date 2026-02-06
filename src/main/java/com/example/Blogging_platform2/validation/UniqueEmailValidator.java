@@ -11,18 +11,16 @@ public class UniqueEmailValidator implements ConstraintValidator<UniqueEmail, St
 
     @Autowired
     private UserRepository userRepository;
-    
+
     @Override
     public void initialize(UniqueEmail constraintAnnotation) {
     }
-    
     @Override
     public boolean isValid(String email, ConstraintValidatorContext context) {
 
         if (email == null || email.trim().isEmpty()) {
             return true;
         }
-
         return userRepository.findByEmail(email) == null;
     }
 }

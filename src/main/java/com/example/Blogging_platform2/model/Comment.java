@@ -13,6 +13,7 @@ public class Comment {
     // fields
     private int commentId;
     private int postId;
+    private int id;
     private int userId;
     @NotBlank(message = "Comment content cannot be empty")
     private String content;

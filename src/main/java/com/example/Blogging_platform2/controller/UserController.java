@@ -4,11 +4,13 @@ import com.example.Blogging_platform2.dto.ApiResponse;
 import com.example.Blogging_platform2.dto.UserDto;
 import com.example.Blogging_platform2.exception.UserNotFoundException;
 import com.example.Blogging_platform2.model.User;
-import com.example.Blogging_platform2.service.UserService;
+import com.example.Blogging_platform2.service.dev.UserService;
+import com.example.Blogging_platform2.service.inter_face.UserServices;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
+
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -23,11 +25,10 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/api/users")
 @Tag(name = "User Management", description = "APIs for managing users (registration, retrieval, updates, deletion)")
+
+
 public class UserController {
-
-
-
-    private final UserService userService;
+    private final UserServices userService;
 
     public UserController(UserService userService) {
         this.userService = userService;
@@ -38,7 +39,7 @@ public class UserController {
         summary = "Register a new user",
         description = "Creates a new user account. Username and email must be unique."
     )
-    @ApiResponses(value = {
+    @ApiResponses({
         @io.swagger.v3.oas.annotations.responses.ApiResponse(
             responseCode = "201",
             description = "User registered successfully",
@@ -62,7 +63,7 @@ public class UserController {
         user.setEmail(userDto.getEmail());
         user.setPassword(userDto.getPassword());
         user.setRole(userDto.getRole() != null ? userDto.getRole() : "USER");
-        
+
         // Save user through service
         User createdUser = userService.registerUser(user);
         
@@ -183,7 +184,6 @@ public class UserController {
         if (user == null) {
             throw new UserNotFoundException("User with ID " + id + " not found");
         }
-        
         // Delete user
         userService.deleteUser(id);
         
@@ -192,10 +192,7 @@ public class UserController {
             ApiResponse.success("User deleted successfully")
         );
     }
-
-    // HELPER METHODS
-
-
+    // HELPER method
     private UserDto convertToDto(User user) {
         UserDto dto = new UserDto();
         dto.setId(user.getId());

@@ -2,7 +2,7 @@ package com.example.Blogging_platform2.graphqlcontroller;
 
 import com.example.Blogging_platform2.dto.CreatePostRequest;
 import com.example.Blogging_platform2.model.Post;
-import com.example.Blogging_platform2.service.PostService;
+import com.example.Blogging_platform2.service.dev.PostService;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.MutationMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
