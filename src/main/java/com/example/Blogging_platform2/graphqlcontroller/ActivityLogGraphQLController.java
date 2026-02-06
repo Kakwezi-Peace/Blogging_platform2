@@ -1,7 +1,7 @@
 package com.example.Blogging_platform2.graphqlcontroller;
 
 import com.example.Blogging_platform2.model.ActivityLog;
-import com.example.Blogging_platform2.service.ActivityLogService;
+import com.example.Blogging_platform2.service.dev.ActivityLogService;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.MutationMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;

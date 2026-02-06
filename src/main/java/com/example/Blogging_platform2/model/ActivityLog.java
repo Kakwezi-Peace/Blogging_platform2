@@ -11,12 +11,14 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 public class ActivityLog {
-    private int id;
+    private Integer id;
     private Integer userId;
     private String action;
     private Integer targetId;
     private String details;
-    private LocalDateTime timestamp;
+    private java.time.LocalDateTime createdAt;
+    private java.time.LocalDateTime timestamp;
+
 
 
     public ActivityLog(Integer userId, String action, Integer targetId, String details, LocalDateTime timestamp) {
@@ -26,6 +28,8 @@ public class ActivityLog {
         this.details = details;
         this.timestamp = timestamp;
     }
+
+
 }
 
 //

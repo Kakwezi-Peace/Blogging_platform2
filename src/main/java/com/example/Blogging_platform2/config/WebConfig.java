@@ -18,7 +18,6 @@ public class WebConfig implements WebMvcConfigurer {
 
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
 
-
                 .allowedHeaders("*")
 
                 .maxAge(3600);

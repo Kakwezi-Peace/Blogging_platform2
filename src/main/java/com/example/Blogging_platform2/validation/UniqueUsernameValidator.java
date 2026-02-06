@@ -12,17 +12,13 @@ public class UniqueUsernameValidator implements ConstraintValidator<UniqueUserna
 
     @Override
     public void initialize(UniqueUsername constraintAnnotation) {
-
     }
-
     @Override
     public boolean isValid(String username, ConstraintValidatorContext context) {
 
         if (username == null || username.trim().isEmpty()) {
             return true;
         }
-        
-
         return userRepository.findByUsername(username) == null;
     }
 }

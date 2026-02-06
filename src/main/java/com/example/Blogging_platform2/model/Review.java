@@ -13,6 +13,7 @@ import java.time.LocalDateTime;
 public class Review {
     private int reviewId;
     private int postId;
+    private int id;
     private int userId;
 
     @Min(value = 1, message = "Rating must be at least 1")
@@ -23,6 +24,9 @@ public class Review {
     private LocalDateTime createdAt;
     private String postTitle;
     private String username;
+
+
+
 
 }
 

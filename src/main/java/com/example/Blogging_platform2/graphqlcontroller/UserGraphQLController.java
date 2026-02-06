@@ -1,7 +1,7 @@
 package com.example.Blogging_platform2.graphqlcontroller;
 
 import com.example.Blogging_platform2.model.User;
-import com.example.Blogging_platform2.service.UserService;
+import com.example.Blogging_platform2.service.dev.UserService;
 import lombok.AllArgsConstructor;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.MutationMapping;

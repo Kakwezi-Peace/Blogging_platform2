@@ -13,7 +13,7 @@ import java.util.List;
 
 @Configuration
 public class OpenApiConfig {
-    
+
 
     @Bean
     public OpenAPI blogPlatformOpenAPI() {
@@ -36,15 +36,7 @@ public class OpenApiConfig {
                             "- PostgreSQL\n" +
                             "- GraphQL (available at /graphiql)"
                         )
-                        .version("1.0.0")
-                        .contact(new Contact()
-                                .name("Blogging Platform Team")
-                                .email("support@bloggingplatform.com")
-                        )
-                        .license(new License()
-                                .name("MIT License")
-                                .url("https://opensource.org/licenses/MIT")
-                        )
+
                 )
 
                 .servers(List.of(
